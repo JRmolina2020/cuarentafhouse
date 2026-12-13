@@ -89,18 +89,10 @@
                         v-if="send"
                         :hidden="errors.any()"
                         type="submit"
-                        v-bind:class="{
-                            'btn btn-outline-primary mt-3 ': !this.form.id,
-                            'btn btn-outline-danger mt-3 ': this.form.id,
-                        }"
+                        class="btn btn-primary mt-3"
                     >
-                        <i
-                            v-bind:class="{
-                                'fi fi-wink': !this.form.id,
-                                'fi fi-like': this.form.id,
-                            }"
-                            aria-hidden="true"
-                        ></i>
+                        <i class="fi fi-check" aria-hidden="true"></i>
+                        Guardar
                     </button>
                 </form>
             </section>

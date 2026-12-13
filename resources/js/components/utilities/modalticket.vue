@@ -10,7 +10,7 @@ wwww
                 :data-target="'#model' + cod"
                 @click="getlistProducts"
             >
-                <i class="fi fi-file-1"></i>
+                POS
             </button>
 
             <div

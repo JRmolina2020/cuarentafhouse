@@ -1,9 +1,6 @@
 <template>
     <div>
         <div class="table-responsive">
-            <div class="alert alert-warning" role="alert">
-                Consulta por fecha
-            </div>
             <div class="input-group mt-3">
                 <input
                     class="form-control form-control-sm"
@@ -13,7 +10,7 @@
                 />
                 <button
                     v-if="this.dateList != ''"
-                    class="btn btn-outline-secondary btn-sm"
+                    class="btn btn-primary btn-sm"
                     @click="getList_two()"
                     type="button"
                 >
@@ -54,10 +51,6 @@
                 </template>
             </VTable>
         </div>
-
-        <div class="alert alert-primary" role="alert">
-            Consulta en rango de fecha
-        </div>
         <div class="table-responsive">
             <div class="form-group">
                 <input
@@ -83,7 +76,7 @@
 
                 <button
                     v-if="this.datetwo != ''"
-                    class="btn btn-outline-secondary btn-sm"
+                    class="btn btn-primary"
                     @click="getDate()"
                     type="button"
                 >

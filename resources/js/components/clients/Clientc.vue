@@ -23,7 +23,7 @@
                         <VTh sortKey="fullname">Nombre</VTh>
                         <th>Tel</th>
                         <th>Correo</th>
-                        <th>Op</th>
+                        <th></th>
                     </tr>
                 </template>
                 <template #body="{ rows }">
@@ -36,7 +36,7 @@
                             <button
                                 type="button"
                                 @click="getShow(row.id)"
-                                class="btn btn-primary btn-xs fi fi-like"
+                                class="btn btn-primary btn-xs fi fi-check"
                                 data-toggle="modal"
                                 data-target="#modelId"
                             ></button>

@@ -1,32 +1,13 @@
 <nav class="mt-2">
   <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
-
-    <li class="nav-item">
-      <a href="#" class="nav-link">
-        <i class="nav-icon fas fa-table"></i>
-        <p>
-          Indicadores
-          <i class="fas fa-angle-left right"></i>
-        </p>
-      </a>
-      <ul class="nav nav-treeview">
-        <li class="nav-item">
-          <a href="{{ url('home') }}" class="nav-link">
-            <i class="fi fi-microsoft"></i>
-            <p>Datos</p>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="{{ url('graphic') }}" class="nav-link">
-            <i class="fi fi-microsoft"></i>
-            <p>Estadistica</p>
-          </a>
-        </li>
-      </ul>
-    </li>
-
     @hasrole('administrador')
+    <li class="nav-item">
+      <a href="{{ url('home') }}" class="nav-link">
+        <i class="fi fi-shopping-basket-add"></i>
+        <p>Datos</p>
+      </a>
+    </li>
     <li class="nav-item">
       <a href="{{ url('empresa') }}" class="nav-link">
         <i class="fi fi-shopping-basket-add"></i>

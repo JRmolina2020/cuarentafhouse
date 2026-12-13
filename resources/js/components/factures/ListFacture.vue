@@ -2,7 +2,7 @@
     <div>
         <div v-if="viewfac">
             <div v-if="status">
-                <div class="row">
+                <!-- <div class="row">
                     <div class="col-lg-3">
                         <div class="input-group">
                             <input
@@ -49,7 +49,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> -->
 
                 <div class="table-responsive mt-3">
                     <VTable
@@ -57,7 +57,7 @@
                         :page-size="5"
                         :currentPage.sync="currentPage"
                         @totalPagesChanged="totalPages = $event"
-                        class="table table-striped table-borderless mt-3"
+                        class="table mt-3"
                     >
                         <template #head>
                             <tr style="color: #fff; background: black">
@@ -68,11 +68,10 @@
                                 <th>O</th>
                                 <th>Banco</th>
                                 <th>Vendedor</th>
-                                <th>Estado</th>
-                                <th>POS</th>
                                 <th></th>
                                 <th></th>
-                                <th>E</th>
+                                <th></th>
+                                <th></th>
                             </tr>
                         </template>
 
@@ -111,12 +110,7 @@
                                     <i class="fi fi-dollar"></i>
                                 </td>
                                 <td v-else>{{ row.type_sale }}</td>
-                                <th>{{ row.name }}</th>
-                                <td>
-                                    <span class="badge badge-success"
-                                        >Pagado</span
-                                    >
-                                </td>
+                                <td>{{ row.name }}</td>
 
                                 <td>
                                     <div
@@ -129,12 +123,12 @@
                                         <!-- Botón: WhatsApp, solo si hay teléfono -->
                                         <button
                                             v-if="row.phonef && row.phonef != 0"
-                                            class="btn btn-outline-success"
+                                            class="btn btn-primary btn-sm"
                                             type="button"
                                             @click="Wppfacture(row.id)"
                                             title="Enviar por WhatsApp"
                                         >
-                                            <i class="fi fi-phone"></i>
+                                            WHAT
                                         </button>
                                     </div>
                                 </td>
@@ -144,7 +138,7 @@
                                         @click="mostrarAlerta(row)"
                                         class="btn bg-black btn-sm"
                                     >
-                                        <i class="fi fi-eye"></i>
+                                        VER
                                     </button>
                                 </td>
                                 <td>
@@ -155,7 +149,7 @@
                                         @click="sendfac(row)"
                                         class="btn bg-success btn-sm"
                                     >
-                                        <i class="fi fi-check"></i>
+                                        DIAN
                                     </button>
                                     <button
                                         v-if="row.numberf && !row.canceled"
@@ -194,7 +188,7 @@
                     </div>
                 </div>
 
-                <div class="row">
+                <div class="row mt-3">
                     <div class="col-lg-4">
                         <table class="table table-bordered">
                             <tbody>
@@ -217,7 +211,7 @@
                         </table>
                     </div>
                     <div class="col-lg-2">
-                        <table class="table table-bordered">
+                        <table class="table">
                             <tbody>
                                 <tr>
                                     <td>Gasto total</td>
@@ -234,7 +228,7 @@
                         </table>
                     </div>
                     <div class="col-lg-2">
-                        <table class="table table-bordered table-dark">
+                        <table class="table cash-summary-table">
                             <tbody>
                                 <tr>
                                     <td>Banco total</td>
@@ -251,7 +245,7 @@
                         </table>
                     </div>
                     <div class="col-lg-2">
-                        <table class="table table-bordered">
+                        <table class="table">
                             <tbody>
                                 <tr>
                                     <td>Cierre del dia</td>
@@ -263,7 +257,7 @@
                                         <button
                                             @click="SendW()"
                                             type="button"
-                                            class="btn btn-primary btn-xs px-2 py-1 shadow-sm font-weight-bold"
+                                            class="btn bg-dark"
                                         >
                                             Generar cierre
                                         </button>

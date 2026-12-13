@@ -8,7 +8,7 @@
                 onKeyPress="if(event.keyCode == 13) event.returnValue = false;"
             >
                 <div class="alert alert-primary" role="alert">
-                    TOT <strong>{{ form.tot | currency }} </strong> Venta #
+                    Total <strong>${{ form.tot | currency }} </strong> Venta #
                     {{ form.id }}
                 </div>
 
@@ -145,9 +145,9 @@
                     v-if="send"
                     :hidden="errors.any()"
                     type="submit"
-                    class="btn btn-outline-primary"
+                    class="btn btn-primary"
                 >
-                    <i class="fi fi-like"></i>
+                    Editar factura
                 </button>
             </form>
         </div>
@@ -169,12 +169,12 @@
                     <tr>
                         <th>#</th>
                         <th>Total</th>
-                        <th>E</th>
-                        <th>O</th>
+                        <th>Efectivo</th>
+                        <th>Otros</th>
                         <th>Banco</th>
                         <th>Vendedor</th>
                         <th>Cliente</th>
-                        <th>E</th>
+                        <th></th>
                     </tr>
                 </template>
                 <template #body="{ rows }">
@@ -195,9 +195,9 @@
                             <button
                                 type="button"
                                 v-on:click="show(row)"
-                                class="btn bg-success btn-sm"
+                                class="btn btn-primary btn-sm"
                             >
-                                <i class="fi fi-eye"></i>
+                                <i class="fi fi-check"></i>
                             </button>
                         </td>
                     </tr>

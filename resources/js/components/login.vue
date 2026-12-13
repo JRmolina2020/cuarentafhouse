@@ -1,73 +1,73 @@
+```html
 <template>
-    <form
-        method="POST"
-        @submit.prevent="login"
-        autocomplete="off"
-        class="card p-4 shadow-sm border-0 rounded-lg bg-white mx-auto mt-4"
-        style="max-width: 380px"
-    >
-        <div class="text-center mb-3">
-            <img
-                src="/img/iconf.png"
-                alt="Logo"
-                class="img-fluid mb-2"
-                style="width: 70px"
-            />
-            <h5 class="font-weight-bold text-dark mb-0">CUARENTAF</h5>
-        </div>
-
-        <!-- Email input -->
+    <form method="POST" @submit.prevent="login" autocomplete="off">
         <div class="form-group">
+            <label class="login-label">Correo electrónico</label>
             <input
                 type="email"
+                v-validate="'required|max:40|min:4'"
+                class="form-control login-input"
+                :class="{
+                    'is-invalid': submitted && errors.has('email'),
+                }"
+                placeholder="Ingresa tu correo"
                 v-model="form.email"
                 name="email"
-                placeholder="Correo electrónico"
-                v-validate="'required|max:40|min:4'"
-                class="form-control form-control-sm rounded-pill"
-                :class="{ 'is-invalid': submitted && errors.has('email') }"
             />
             <div
                 v-if="submitted && errors.has('email')"
-                class="invalid-feedback d-block small mt-1"
+                class="invalid-feedback"
             >
                 {{ errors.first("email") }}
             </div>
         </div>
 
-        <!-- Password input -->
         <div class="form-group">
+            <label class="login-label">Contraseña</label>
             <input
                 type="password"
                 v-model="form.password"
                 name="password"
-                placeholder="Contraseña"
+                placeholder="Ingresa tu contraseña"
                 v-validate="'required|max:15|min:3'"
-                class="form-control form-control-sm rounded-pill"
-                :class="{ 'is-invalid': submitted && errors.has('password') }"
+                class="form-control login-input"
+                :class="{
+                    'is-invalid': submitted && errors.has('password'),
+                }"
             />
             <div
                 v-if="submitted && errors.has('password')"
-                class="invalid-feedback d-block small mt-1"
+                class="invalid-feedback"
             >
                 {{ errors.first("password") }}
             </div>
         </div>
 
-        <!-- Submit button -->
-        <div v-if="status" class="text-center mt-3">
-            <button
-                type="submit"
-                class="btn btn-primary btn-sm btn-block rounded-pill"
-                :disabled="errors.any()"
-            >
-                Ingresar
-            </button>
-        </div>
+        <div class="row">
+            <div class="col-12" v-if="status">
+                <button
+                    type="submit"
+                    class="btn btn-block login-button"
+                    :disabled="errors.any()"
+                >
+                    <i class="fas fa-sign-in-alt mr-2"></i>
+                    Ingresar
+                </button>
+            </div>
 
-        <div v-else class="text-center mt-2">
-            <div class="alert alert-success mb-0 py-1">Ingresando...</div>
+            <div class="col-12" v-else>
+                <div class="alert login-loading">
+                    <span class="spinner-border spinner-border-sm mr-2"></span>
+                    Ingresando al sistema...
+                </div>
+            </div>
         </div>
+        <transition name="fade">
+            <div v-if="showWelcome" class="welcome-alert mt-3" role="alert">
+                <i class="fas fa-hand-sparkles mr-2"></i>
+                ¡Bienvenido! Nos alegra tenerte de vuelta.
+            </div>
+        </transition>
     </form>
 </template>
 
@@ -77,33 +77,44 @@ export default {
         validator: "new",
     },
     name: "login",
+
     data() {
         return {
             url: "login",
             submitted: true,
             status: true,
+            showWelcome: true,
             form: {
                 email: null,
                 password: null,
             },
         };
     },
+    created() {
+        setTimeout(() => {
+            this.showWelcome = false;
+        }, 2000);
+    },
     methods: {
         login() {
             this.$validator.validate().then((valid) => {
                 if (valid) {
+                    this.status = false;
+
                     axios
                         .post(this.url, this.form)
-                        .then(() => {
+                        .then((response) => {
                             window.location.replace("/facturas");
-                            this.status = false;
                         })
-                        .catch(() => {
+                        .catch((error) => {
                             this.form.password = null;
+                            this.status = true;
+
                             Swal.fire({
                                 icon: "error",
                                 title: "Oopss...",
                                 text: "Verifique las credenciales de ingreso",
+                                confirmButtonColor: "#6f42c1",
                             });
                         });
                 }

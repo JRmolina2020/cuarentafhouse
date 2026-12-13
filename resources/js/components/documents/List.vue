@@ -36,17 +36,17 @@
                         <button
                             type="button"
                             @click="$emit('show', row)"
-                            class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1"
+                            class="btn btn-primary"
                             title="Ver detalles"
                         >
-                            <i class="fa fa-eye"></i> Ver
+                            Info
                         </button>
                         <button
                             @click="handleToggleStatus(row)"
                             :class="
                                 row.status
-                                    ? 'btn btn-success btn-sm'
-                                    : 'btn btn-danger btn-sm'
+                                    ? 'btn btn-success'
+                                    : 'btn btn-danger'
                             "
                         >
                             <i

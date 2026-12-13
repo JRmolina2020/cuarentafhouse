@@ -181,18 +181,16 @@
                     v-if="send"
                     :hidden="errors.any()"
                     type="submit"
-                    v-bind:class="{
-                        'btn btn-outline-primary ': !this.form.id,
-                        'btn btn-outline-danger ': this.form.id,
+                    :class="{
+                        'btn btn-primary': !form.id,
+                        'btn btn-danger': form.id,
                     }"
                 >
                     <i
-                        v-bind:class="{
-                            'fi fi-wink': !this.form.id,
-                            'fi fi-like': this.form.id,
-                        }"
+                        :class="form.id ? 'fi fi-edit' : 'fi fi-check'"
                         aria-hidden="true"
                     ></i>
+                    {{ form.id ? "Editar" : "Guardar" }}
                 </button>
             </form>
         </section>

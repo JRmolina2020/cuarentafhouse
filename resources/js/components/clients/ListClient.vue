@@ -43,9 +43,9 @@
                                 @click="$emit('show', row)"
                                 class="btn bg-warning btn-xs"
                             >
-                                <i class="fi fi-eye"></i>
+                                <i class="fi fi-check"></i>
                             </button>
-                            <button
+                            <!-- <button
                                 @click="handleToggleStatus(row)"
                                 :class="
                                     row.status
@@ -61,7 +61,7 @@
                                     "
                                     class="estado-icon"
                                 ></i>
-                            </button>
+                            </button> -->
                         </td>
                     </tr>
                 </template>

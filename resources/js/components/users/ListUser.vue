@@ -23,7 +23,7 @@
                         <th>Correo</th>
                         <th>Rol</th>
                         <th>Estado</th>
-                        <th>Op</th>
+                        <th></th>
                     </tr>
                 </template>
                 <template #body="{ rows }">
@@ -36,9 +36,9 @@
                                 type="button"
                                 @click="theState(row)"
                                 v-bind:class="{
-                                    'btn btn-sm': true,
-                                    'btn-success': row.status,
-                                    'btn-danger': row.status == 0,
+                                    'btn  btn-xs': true,
+                                    'btn btn-primary': row.status,
+                                    'btn btn-danger': row.status == 0,
                                 }"
                             >
                                 <i
@@ -55,9 +55,9 @@
                             <button
                                 type="button"
                                 @click="$emit('show', row)"
-                                class="btn bg-warning btn-sm"
+                                class="btn bg-warning"
                             >
-                                <i class="fi fi-eye"></i>
+                                <i class="fi fi-check"></i>
                             </button>
                         </td>
                     </tr>

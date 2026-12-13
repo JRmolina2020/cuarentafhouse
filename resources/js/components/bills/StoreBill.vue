@@ -91,22 +91,19 @@
                         ></span>
                         Loading...
                     </button>
+
                     <button
                         v-if="send"
                         :hidden="errors.any()"
                         type="submit"
-                        v-bind:class="{
-                            'btn btn-outline-primary ': !this.form.id,
-                            'btn btn-outline-danger ': this.form.id,
-                        }"
+                        class="btn btn-primary-save"
                     >
-                        <i
-                            v-bind:class="{
-                                'fi fi-wink': !this.form.id,
-                                'fi fi-like': this.form.id,
-                            }"
-                            aria-hidden="true"
-                        ></i>
+                        <img
+                            src="/img/arrow-right-from-bracket-solid-full.svg"
+                            alt="Guardar"
+                            class="btn-icon"
+                        />
+                        Guardar gasto
                     </button>
                 </form>
             </section>

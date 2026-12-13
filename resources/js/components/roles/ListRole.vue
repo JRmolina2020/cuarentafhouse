@@ -34,7 +34,7 @@
                                 @click="$emit('show', row)"
                                 class="btn bg-warning btn-sm"
                             >
-                                <i class="fi fi-eye"></i>
+                                <i class="fi fi-check"></i>
                             </button>
 
                             <button

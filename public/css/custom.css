@@ -1,0 +1,1517 @@
+/* =====================================================
+   HOJA DE ESTILOS ORGANIZADA
+   Paleta visual unificada manteniendo las clases y componentes.
+   Se conservan selectores, clases, propiedades y orden de reglas;
+   solo se homogeneizan los valores de color.
+
+   ÍNDICE
+   1. Variables y colores del sistema
+   2. Botones globales
+   3. Botones de acciones en tablas
+   4. Inputs y formularios globales
+   5. Tablas globales
+   6. Badges y etiquetas
+   7. Modales dinámicos
+   8. Login
+   9. Animaciones
+   10. Tarjeta total del día
+   11. Tarjetas generales AdminLTE
+   12. Selector de IVA
+   13. Responsive
+   14. Componentes adicionales
+       - Generar código
+       - Detalle de productos
+       - Tarjetas de empresas
+       - Alertas y actualización de precio
+       - Selección de productos y paginación
+       - Estados, stock y acciones de venta
+       - Contenedor general de facturación
+
+   NOTA: Los bloques adicionales permanecen al final porque
+   pueden sobrescribir reglas globales anteriores.
+===================================================== */
+
+/* =====================================================
+   1. VARIABLES Y COLORES DEL SISTEMA
+===================================================== */
+
+:root {
+    --primary: #6e26ad;
+    --primary-hover: #5b1f91;
+    --primary-dark: #421d5c;
+
+    --save: #8e44ad;
+    --save-hover: #71358f;
+
+    --danger: #be185d;
+    --danger-hover: #9d174d;
+
+    --warning: #d9a514;
+    --warning-hover: #b8890b;
+
+    --accent: #dcc7ea;
+
+    --success: #438a63;
+    --success-soft: #eef6f0;
+
+    --text-primary: #302b35;
+    --text-secondary: #8b8291;
+
+    --border: #e2dde7;
+    --background: #ffffff;
+    --background-light: #f7f2fa;
+}
+
+/* =====================================================
+   2. BOTONES GLOBALES
+===================================================== */
+
+.btn {
+    border-radius: 6px !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    padding: 9px 10px !important;
+    min-height: 29px;
+    line-height: 1.2 !important;
+    transition: all 0.2s ease-in-out;
+    box-shadow: none !important;
+}
+
+/* Botón principal */
+.btn-primary {
+    background-color: var(--primary) !important;
+    border: 1px solid var(--primary-hover) !important;
+    color: #ffffff !important;
+    border-radius: 7px !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover) !important;
+    border-color: var(--primary-dark) !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 8px rgba(110, 38, 173, 0.2);
+}
+
+.btn-primary:focus,
+.btn-primary:active {
+    box-shadow: 0 0 0 3px rgba(110, 38, 173, 0.16) !important;
+}
+
+/* Botón guardar */
+.btn-primary-save {
+    background-color: var(--save) !important;
+    border: 1px solid var(--save-hover) !important;
+    color: #ffffff !important;
+    padding: 8px 16px !important;
+    min-height: 34px;
+    border-radius: 7px !important;
+    font-size: 12px !important;
+    font-weight: 600;
+}
+.btn-primary-save:hover {
+    background-color: var(--save-hover) !important;
+    border-color: #71358f !important;
+    color: #ffffff !important;
+}
+
+/* Botón secundario */
+.btn-secondary {
+    background-color: #f7f2fa !important;
+    border: 1px solid #e8dded !important;
+    color: #625b68 !important;
+}
+
+.btn-secondary:hover {
+    background-color: #efe7f4 !important;
+    color: #302b35 !important;
+}
+
+/* Botón éxito */
+.btn-success,
+.btn.bg-success {
+    background-color: #438a63 !important;
+    border: 1px solid #367653 !important;
+    color: #ffffff !important;
+}
+
+.btn-success:hover,
+.btn.bg-success:hover {
+    background-color: #367653 !important;
+    border-color: #367653 !important;
+    color: #ffffff !important;
+}
+
+/* Botón peligro */
+.btn-danger,
+.btn.bg-danger {
+    background-color: var(--danger) !important;
+    border: 1px solid var(--danger) !important;
+    color: #ffffff !important;
+}
+
+.btn-danger:hover,
+.btn.bg-danger:hover,
+.btn.bg-danger:focus,
+.btn.bg-danger:active,
+.btn.bg-danger.active {
+    background-color: var(--danger-hover) !important;
+    border-color: var(--danger-hover) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+/* Botón advertencia */
+.btn-warning,
+.btn.bg-warning {
+    background-color: var(--warning) !important;
+    border: 1px solid var(--warning) !important;
+    color: #ffffff !important;
+}
+
+.btn-warning:hover,
+.btn.bg-warning:hover,
+.btn.bg-warning:focus,
+.btn.bg-warning:active,
+.btn.bg-warning.active {
+    background-color: var(--warning-hover) !important;
+    border-color: var(--warning-hover) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Botones pequeños */
+.btn-sm {
+    font-size: 10px !important;
+    padding: 4px 8px !important;
+    min-height: 26px;
+    border-radius: 6px !important;
+}
+
+/* Iconos de botones */
+.btn i {
+    font-size: 12px;
+}
+
+.btn.bg-danger i,
+.btn.bg-warning i,
+.btn-danger i,
+.btn-warning i {
+    color: #ffffff !important;
+}
+
+/* Iconos SVG */
+.btn-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 5px;
+    filter: brightness(0) invert(1);
+}
+
+.btn-primary-save .btn-icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* Deshabilitados */
+.btn:disabled,
+.btn.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =====================================================
+   3. BOTONES DE ACCIONES EN TABLAS
+===================================================== */
+
+.table .btn.bg-danger,
+.table .btn.bg-warning {
+    width: 32px !important;
+    height: 27px !important;
+    min-height: 27px !important;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px !important;
+}
+
+.table .btn.bg-danger .btn-icon,
+.table .btn.bg-warning .btn-icon {
+    width: 13px !important;
+    height: 13px !important;
+    margin: 0 !important;
+    display: block;
+}
+
+.table .btn.bg-danger i,
+.table .btn.bg-warning i {
+    font-size: 12px !important;
+    margin: 0 !important;
+    color: #ffffff !important;
+}
+
+/* =====================================================
+   4. INPUTS Y FORMULARIOS GLOBALES
+===================================================== */
+
+.form-control {
+    height: 42px;
+    border: 1px solid #e2dde7 !important;
+    border-radius: 8px !important;
+    background-color: #ffffff !important;
+    color: var(--text-primary) !important;
+    font-size: 13px !important;
+    padding: 9px 12px;
+    box-shadow: none !important;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-control::placeholder {
+    color: #8b8291;
+    opacity: 1;
+}
+
+.form-control:focus {
+    border-color: var(--save) !important;
+    box-shadow: 0 0 0 3px rgba(110, 38, 173, 0.1) !important;
+    outline: none !important;
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #f7f2fa !important;
+    color: #8b8291 !important;
+    cursor: not-allowed;
+}
+
+.form-control-sm {
+    height: 35px !important;
+    font-size: 12px !important;
+    border-radius: 7px !important;
+}
+
+.form-control-lg {
+    height: 48px !important;
+    font-size: 15px !important;
+    border-radius: 9px !important;
+}
+
+.form-group label {
+    display: block;
+    color: #4d4652;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+select.form-control {
+    cursor: pointer;
+}
+
+textarea.form-control {
+    min-height: 90px;
+    height: auto;
+    resize: vertical;
+}
+
+/* Validaciones */
+.form-control.is-invalid {
+    border-color: #be185d !important;
+    background-image: none !important;
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1) !important;
+}
+
+.form-control.is-valid {
+    border-color: #438a63 !important;
+    background-image: none !important;
+}
+
+.invalid-feedback {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* =====================================================
+   5. TABLAS GLOBALES
+   Sin bordes, sombras ni hover
+===================================================== */
+
+.table {
+    width: 100%;
+    margin-bottom: 0;
+    background: #ffffff;
+    border: none !important;
+    border-radius: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    box-shadow: none !important;
+}
+
+.table thead th {
+    background: #f7f2fa !important;
+    color: #302b35 !important;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 15px 14px !important;
+    border: none !important;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    background: #ffffff !important;
+    color: #302b35 !important;
+    font-size: 15px;
+    padding: 14px !important;
+    border: none !important;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover,
+.table tbody tr:hover td {
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.table th,
+.table td,
+.table thead th,
+.table tbody td,
+.table tfoot td {
+    border: none !important;
+}
+
+.table-responsive {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow-x: auto;
+}
+
+.table .btn {
+    transition: all 0.2s ease;
+}
+
+/* =====================================================
+   6. BADGES Y ETIQUETAS
+===================================================== */
+
+.badge-warning {
+    background-color: #292333 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-weight: 500;
+}
+
+/* =====================================================
+   7. MODALES DINÁMICOS
+===================================================== */
+
+/*
+   MODAL NORMAL: 430px
+   MODAL MEDIANO: 650px
+   MODAL GRANDE: 950px
+
+   El componente debe agregar:
+   ['modal-dialog', sone]
+*/
+
+/* Tamaño predeterminado */
+#model .modal-dialog {
+    max-width: 430px;
+    width: calc(100% - 30px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Modal mediano */
+#model .modal-dialog.modal-md {
+    max-width: 650px !important;
+    width: calc(100% - 30px);
+}
+
+/* Modal grande */
+#model .modal-dialog.modal-lg {
+    max-width: 950px !important;
+    width: calc(100% - 30px);
+}
+
+/* Contenedor */
+#model .modal-content {
+    background: #ffffff;
+    border: none !important;
+    border-radius: 14px !important;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Encabezado */
+#model .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 22px;
+    border-bottom: 1px solid #f0ebf3;
+}
+
+/* Grupo de título */
+#model .modal-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Icono del modal */
+#model .modal-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f2fa;
+    color: var(--save);
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+/* Título */
+#model .modal-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #292333;
+    margin: 0;
+}
+
+/* Subtítulo */
+#model .modal-subtitle {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* Botón cerrar */
+#model .modal-header .close {
+    font-size: 23px;
+    outline: none;
+}
+
+/* Cuerpo */
+#model .modal-body {
+    padding: 22px;
+}
+
+/* Etiquetas */
+#model .modal-body label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+/* Inputs del modal */
+#model .modal-body .form-control {
+    height: 42px;
+    border: 1px solid #e2dde7;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+/* Inputs pequeños */
+#model .modal-body .form-control-sm {
+    height: 35px !important;
+    font-size: 12px !important;
+}
+
+/* Inputs enfocados */
+#model .modal-body .form-control:focus {
+    border-color: var(--save) !important;
+    box-shadow: 0 0 0 3px rgba(110, 38, 173, 0.08) !important;
+}
+
+/* Espaciado */
+#model .modal-body .form-group {
+    margin-bottom: 16px;
+}
+
+/* Botón guardar del modal */
+#model .btn-primary-save {
+    background: var(--save) !important;
+    border: 1px solid var(--save-hover) !important;
+    color: #ffffff !important;
+    border-radius: 7px;
+    padding: 6px 12px !important;
+    min-height: 29px;
+    font-size: 11px !important;
+    font-weight: 600;
+}
+
+#model .btn-primary-save:hover {
+    background: var(--save-hover) !important;
+    color: #ffffff !important;
+}
+
+#model .btn-icon {
+    width: 16px;
+    height: 16px;
+    filter: brightness(0) invert(1);
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+/* =====================================================
+   8. LOGIN
+===================================================== */
+
+.login-label {
+    color: #302b35;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.login-input {
+    height: 45px;
+    border: 1px solid #e2dde7;
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-size: 14px;
+    background: #faf8fc;
+    transition: all 0.2s ease;
+}
+
+.login-input:focus {
+    border-color: #6e26ad;
+    box-shadow: 0 0 0 3px rgba(110, 38, 173, 0.1);
+    background: #ffffff;
+    outline: none;
+}
+
+.login-button {
+    background: #6e26ad;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.login-button:hover {
+    background: #5b1f91;
+    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(110, 38, 173, 0.18);
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.login-loading {
+    background: #6e26ad;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    text-align: center;
+    padding: 12px;
+}
+
+.welcome-alert {
+    background: #292333;
+    color: #ffffff;
+    padding: 13px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(110, 38, 173, 0.15);
+}
+
+/* =====================================================
+   9. ANIMACIONES
+===================================================== */
+
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.fade-enter,
+.fade-leave-to {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+/* =====================================================
+   10. TARJETA TOTAL DEL DÍA
+===================================================== */
+
+.daily-total-card {
+    background: linear-gradient(135deg, #f7f2fa, #ffffff);
+    border: 1px solid #e9ddf2;
+    border-left: 5px solid var(--accent);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 14px rgba(110, 38, 173, 0.05);
+    transition: all 0.2s ease;
+}
+
+.daily-total-card:hover {
+    box-shadow: 0 6px 18px rgba(110, 38, 173, 0.09);
+    transform: translateY(-2px);
+}
+
+/* Encabezado */
+.daily-total-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Icono */
+.daily-total-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    color: #421d5c;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* Información */
+.daily-total-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Título */
+.daily-total-title {
+    color: #421d5c;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Subtítulo */
+.daily-total-info small {
+    color: #8b8291;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+/* Etiqueta HOY */
+.daily-total-badge {
+    background: #e9ddf2;
+    color: #5b1f91;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Valor total */
+.daily-total-amount {
+    color: #421d5c;
+    font-size: 27px;
+    font-weight: 700;
+    margin-top: 16px;
+    letter-spacing: -0.5px;
+}
+
+/* Línea inferior */
+.daily-total-line {
+    height: 4px;
+    background: var(--accent);
+    border-radius: 10px;
+    margin-top: 14px;
+}
+
+/* =====================================================
+   11. TARJETAS GENERALES ADMINLTE
+===================================================== */
+
+.card.card-primary {
+    border-top: 0 !important;
+}
+
+.card {
+    background-color: #ffffff !important;
+}
+
+/* =====================================================
+   12. SELECTOR DE IVA
+===================================================== */
+
+.iva-group {
+    margin-bottom: 16px;
+}
+
+.iva-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4d4652;
+    margin-bottom: 6px;
+}
+
+.iva-select {
+    height: 38px !important;
+    border: 1px solid #e2dde7 !important;
+    border-radius: 7px !important;
+    background-color: #ffffff;
+    color: #302b35;
+    font-size: 12px !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.iva-select:focus {
+    border-color: var(--save) !important;
+    box-shadow: 0 0 0 3px rgba(110, 38, 173, 0.1) !important;
+    outline: none;
+}
+
+.iva-help {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    color: #8b8291;
+}
+
+/* =====================================================
+   13. RESPONSIVE
+===================================================== */
+
+@media (max-width: 767px) {
+    /* Todos los modales en móvil */
+    #model .modal-dialog {
+        width: calc(100% - 24px);
+        max-width: calc(100% - 24px) !important;
+        margin: 12px auto;
+    }
+
+    #model .modal-body {
+        padding: 18px;
+    }
+
+    #model .modal-header {
+        padding: 16px;
+    }
+
+    /* Botones */
+    .btn {
+        font-size: 11px !important;
+    }
+
+    /* Tarjeta total */
+    .daily-total-card {
+        padding: 15px;
+    }
+
+    .daily-total-amount {
+        font-size: 23px;
+    }
+}
+
+/* Escritorio: respetar tamaños dinámicos */
+@media (min-width: 768px) {
+    #model .modal-dialog:not(.modal-md):not(.modal-lg) {
+        max-width: 430px;
+    }
+
+    #model .modal-dialog.modal-md {
+        max-width: 650px !important;
+    }
+
+    #model .modal-dialog.modal-lg {
+        max-width: 950px !important;
+    }
+}
+#model .btn-generate-code {
+    background-color: #292333;
+    border: 1px solid #292333;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+#model .btn-generate-code:hover {
+    background-color: #292333;
+    border-color: #292333;
+    color: #ffffff;
+}
+
+/* CONTENEDOR */
+.product-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.detail-section {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* TÍTULOS */
+.detail-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #302b35;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.detail-section-title i {
+    color: #8e44ad;
+    font-size: 15px;
+}
+
+/* DISTRIBUCIÓN */
+.detail-grid {
+    display: grid;
+    gap: 10px;
+}
+
+.detail-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.detail-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* TARJETAS */
+.detail-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 65px;
+    padding: 11px 13px;
+    background: #f7f2fa;
+    border: 1px solid #e2d5ea;
+    border-radius: 9px;
+}
+
+.detail-card small {
+    color: #8b8291;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.detail-card strong {
+    color: #302b35;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* PRECIOS CON IVA */
+.detail-card-highlight {
+    background: #f0e7f5;
+    border-color: #e2d5ea;
+}
+
+.detail-card-highlight strong {
+    color: #6e26ad;
+    font-size: 16px;
+}
+
+/* GANANCIAS */
+.detail-card-profit {
+    background: #eef6f0;
+    border-color: #d5e8da;
+}
+
+.detail-card-profit strong {
+    color: #438a63;
+}
+
+/* MÓVILES */
+@media (max-width: 480px) {
+    .detail-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-card {
+        min-height: 60px;
+        padding: 9px;
+    }
+}
+
+/* =====================================
+   TARJETAS DE EMPRESAS
+===================================== */
+
+.company-card {
+    background: #ffffff;
+    border: 1px solid #e2d5ea;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+/* ENCABEZADO */
+.company-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 18px;
+    background: #ffffff;
+    border-bottom: 1px solid #ede6f1;
+}
+
+.company-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #302b35;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.company-title i {
+    color: #8e44ad;
+    font-size: 17px;
+}
+
+.company-nit {
+    background: #f0e7f5;
+    color: #6e26ad;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+/* CONTENIDO */
+.company-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+/* SECCIONES */
+.company-section {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.company-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #302b35;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.company-section-title i {
+    color: #8e44ad;
+    font-size: 15px;
+}
+
+/* GRILLAS */
+.company-grid {
+    display: grid;
+    gap: 10px;
+}
+
+.company-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.company-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* TARJETAS DE INFORMACIÓN */
+.company-info-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 65px;
+    padding: 11px 13px;
+    background: #f7f2fa;
+    border: 1px solid #e2d5ea;
+    border-radius: 9px;
+    min-width: 0;
+}
+
+.company-info-card small {
+    color: #8b8291;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.company-info-card strong {
+    color: #302b35;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* PIE Y BOTÓN */
+.company-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 16px;
+    background: #faf8fc;
+    border-top: 1px solid #e2d5ea;
+}
+
+.btn-company-view {
+    background: #6e26ad !important;
+    border: 1px solid #5b1f91 !important;
+    color: #ffffff !important;
+    padding: 8px 15px !important;
+    min-height: 34px;
+    border-radius: 7px !important;
+    font-size: 11px !important;
+    font-weight: 600;
+}
+
+.btn-company-view:hover {
+    background: #5b1f91 !important;
+    color: #ffffff !important;
+}
+
+.btn-company-view i {
+    margin-right: 5px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .company-grid-2,
+    .company-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .company-content {
+        padding: 12px;
+    }
+
+    .company-header {
+        padding: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    .company-grid-2,
+    .company-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Alertas primarias */
+.alert-primary {
+    background-color: #6e26ad !important;
+    border-color: #6e26ad !important;
+    color: #ffffff !important;
+}
+
+/* Todos los elementos internos */
+.alert-primary * {
+    color: #ffffff !important;
+}
+
+/* Enlaces */
+.alert-primary a {
+    color: #ffffff !important;
+    text-decoration: underline;
+}
+
+/* Botón cerrar */
+.alert-primary .close {
+    color: #ffffff !important;
+    opacity: 0.9;
+}
+/* Modal actualizar precio */
+#updateprice .modal-content {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+#updateprice .modal-header {
+    background: #f7f2fa;
+    border-bottom: 1px solid #e2d5ea;
+    padding: 16px 20px;
+}
+
+#updateprice .modal-title {
+    color: #302b35;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#updateprice .modal-body {
+    padding: 22px;
+}
+
+#updateprice .update-price-description {
+    background: #f0e7f5;
+    border: 1px solid #e2d5ea;
+    color: #6e26ad;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+#updateprice .form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4d4652;
+    margin-bottom: 7px;
+}
+
+#updateprice .form-control {
+    border-radius: 7px;
+    min-height: 38px;
+}
+
+#updateprice .modal-footer {
+    background: #faf8fc;
+    border-top: 1px solid #e2d5ea;
+    padding: 12px 20px;
+}
+
+/* =====================================
+   TABLA DE SELECCIÓN DE PRODUCTOS
+===================================== */
+
+.product-selection-table {
+    background: #ffffff;
+    border: 1px solid #e2d5ea;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.product-selection-table .table {
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.product-selection-table thead th {
+    background: #f7f2fa;
+    color: #6e26ad;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 13px 15px;
+    border: none;
+    white-space: nowrap;
+}
+
+.product-selection-table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #ede6f1;
+    font-size: 14px;
+}
+
+.product-selection-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.product-selection-table .product-row {
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.product-selection-table .product-row:hover {
+    background: #faf8fc;
+}
+
+/* Nombre */
+.product-name {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #302b35;
+    font-weight: 600;
+}
+
+.product-name i {
+    color: #8e44ad;
+    font-size: 15px;
+}
+
+/* Categoría */
+.product-category {
+    display: inline-block;
+    background: #f0e7f5;
+    color: #6e26ad;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+/* Precio */
+.product-price {
+    color: #302b35;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Botón agregar */
+.btn-add-product {
+    background: #6e26ad !important;
+    color: #ffffff !important;
+    border: 1px solid #6e26ad !important;
+    border-radius: 6px !important;
+    padding: 6px 11px !important;
+    font-size: 10px !important;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-add-product:hover {
+    background: #421d5c !important;
+    border-color: #421d5c !important;
+}
+
+/* =====================================
+   PAGINACIÓN
+===================================== */
+
+.product-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px 15px;
+    background: #faf8fc;
+    border-top: 1px solid #e2d5ea;
+}
+
+.pagination-info {
+    color: #625b68;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pagination-info span {
+    color: #8b8291;
+    font-weight: 400;
+    margin-left: 4px;
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pagination-btn {
+    min-width: 29px;
+    height: 29px;
+    padding: 0 8px;
+    border: 1px solid #e2d5ea;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #6e26ad;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: #f0e7f5;
+    border-color: #8e44ad;
+}
+
+.pagination-btn.active {
+    background: #6e26ad;
+    border-color: #6e26ad;
+    color: #ffffff;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+@media (max-width: 576px) {
+    .product-selection-table thead th,
+    .product-selection-table tbody td {
+        padding: 9px 7px;
+        font-size: 10px;
+    }
+
+    .product-pagination {
+        justify-content: center;
+    }
+
+    .pagination-info {
+        width: 100%;
+        text-align: center;
+    }
+
+    .btn-add-product {
+        padding: 5px 7px !important;
+    }
+}
+
+.btn.bg-success {
+    background-color: #79b994 !important;
+    border-color: #79b994 !important;
+    color: #ffffff !important;
+}
+
+.btn.bg-success:hover,
+.btn.bg-success:focus,
+.btn.bg-success:active {
+    background-color: #a5d1b5 !important;
+    border-color: #a5d1b5 !important;
+    color: #ffffff !important;
+}
+.badge-special {
+    background-color: #a5d1b5 !important;
+    color: #ffffff !important;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.checkbox-product {
+    width: 19px;
+    height: 19px;
+    cursor: pointer;
+    accent-color: #6e26ad;
+    vertical-align: middle;
+}
+.stock-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sale-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.sale-actions .col-auto {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.btn-save-sale,
+.btn-loading-sale,
+.btn-products-sale {
+    height: 34px !important;
+    padding: 6px 13px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    border-radius: 7px !important;
+    line-height: 20px !important;
+}
+
+/* Guardar */
+.btn-save-sale {
+    background: #8e44ad !important;
+    border: 1px solid #8e44ad !important;
+    color: #fff !important;
+}
+
+.btn-save-sale:hover:not(:disabled) {
+    background: #6e26ad !important;
+}
+
+/* Productos */
+.btn-products-sale {
+    background: #f0e7f5 !important;
+    border: 1px solid #e2d5ea !important;
+    color: #6e26ad !important;
+    opacity: 1 !important;
+}
+
+/* Procesando */
+.btn-loading-sale {
+    background: #be185d !important;
+    border: 1px solid #be185d !important;
+    color: #fff !important;
+    opacity: 0.85;
+}
+
+.btn-save-sale:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+/* CONTENEDOR GENERAL DE FACTURACIÓN */
+.invoice-container {
+    background: #ffffff;
+    border: 1px solid #e2d5ea;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 12px 0;
+
+    /* Efecto de relieve */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03), 0 8px 20px rgba(66, 29, 92, 0.08),
+        0 18px 40px rgba(66, 29, 92, 0.05);
+
+    transition: box-shadow 0.3s ease;
+}
+
+/* Relieve al pasar el cursor */
+.invoice-container:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04),
+        0 12px 28px rgba(66, 29, 92, 0.1), 0 22px 45px rgba(66, 29, 92, 0.05);
+}
+
+/* Evitar que las tablas agreguen espacios innecesarios */
+.invoice-container .table-responsive {
+    border-radius: 9px;
+}
+
+/* Adaptación para móviles */
+@media (max-width: 576px) {
+    .invoice-container {
+        padding: 14px;
+        border-radius: 12px;
+    }
+}

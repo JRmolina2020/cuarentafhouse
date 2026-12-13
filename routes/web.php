@@ -38,8 +38,6 @@ Route::get('/facture/{id}', function ($id) {
 //route login functions 
 
 
-
-
 Route::post('/invoices', [FactusController::class, 'sendInvoice']);
 Route::post('/sendemail', [FactusController::class, 'sendEmail']);
 Route::post('/notes', [NotefactusController::class, 'sendNote']);
@@ -253,5 +251,7 @@ Route::group(['middleware' => 'auth'], function () {
             $pdf = Pdf::loadHTML('<h1>¡Hola Mauro, DomPDF funciona!</h1>');
             return $pdf->stream();
         });
+
+         Route::get('/efectyCategory/{date}/{datetwo}/{category}',[FactureController::class, 'efectyCategory']);
     });
 });

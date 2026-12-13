@@ -28,10 +28,17 @@
                     <tr v-for="row in rows" :key="row.id">
                         <td>{{ row.name }}</td>
                         <td v-if="row.status">
-                            <i class="fi fi-like"></i>
+                            <button
+                                type="button"
+                                class="btn btn-primary btn-sm"
+                            >
+                                Activo
+                            </button>
                         </td>
                         <td v-else>
-                            <i class="fi fi-dislike"></i>
+                            <button type="button" class="btn btn-danger btn-sm">
+                                Desactivado
+                            </button>
                         </td>
                         <td>
                             <button
@@ -39,14 +46,7 @@
                                 @click="$emit('show', row)"
                                 class="btn bg-warning btn-sm"
                             >
-                                <i class="fi fi-eye"></i>
-                            </button>
-                            <button
-                                type="button"
-                                @click="destroy(row.id)"
-                                class="btn bg-danger btn-sm"
-                            >
-                                <i class="fi fi-trash"></i>
+                                <i class="fi fi-check"></i>
                             </button>
                         </td>
                     </tr>

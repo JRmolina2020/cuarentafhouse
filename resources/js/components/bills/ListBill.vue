@@ -39,7 +39,7 @@
                 :page-size="5"
                 :currentPage.sync="currentPage"
                 @totalPagesChanged="totalPages = $event"
-                class="table table-dark"
+                class="table"
             >
                 <template #head>
                     <tr>
@@ -61,7 +61,7 @@
                                 @click="$emit('show', row)"
                                 class="btn bg-warning btn-sm"
                             >
-                                <i class="fi fi-eye"></i>
+                                <i class="fi fi-check"></i>
                             </button>
                             <button
                                 v-can="'eliminar gasto'"
@@ -85,12 +85,28 @@
             />
         </div>
         <div
-            class="alert alert-dark"
+            class="daily-total-card mt-3"
             v-for="(item, index) in billstot"
             :key="'b' + index"
-            role="alert"
         >
-            <p>TOT HOY ${{ item.price | currency }}</p>
+            <div class="daily-total-header">
+                <div class="daily-total-icon">
+                    <i class="fi fi-wallet"></i>
+                </div>
+
+                <div class="daily-total-info">
+                    <span class="daily-total-title">Total de hoy</span>
+                    <small>Resumen de gastos del día</small>
+                </div>
+
+                <span class="daily-total-badge">HOY</span>
+            </div>
+
+            <div class="daily-total-amount">
+                {{ item.price | currency }}
+            </div>
+
+            <div class="daily-total-line"></div>
         </div>
     </div>
 </template>

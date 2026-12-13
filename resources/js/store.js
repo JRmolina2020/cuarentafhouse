@@ -5,8 +5,8 @@ import axios from "axios";
 Vue.use(Vuex);
 export default new Vuex.Store({
     state: {
-        status_f:false,
-        viewfx:1,
+        status_f: false,
+        viewfx: 1,
         users: [],
         usersall: [],
         roles: [],
@@ -15,25 +15,25 @@ export default new Vuex.Store({
         productspro: [],
         productstock: [],
         productsInventory: [],
-        productsr:[],
-        categories:[],
+        productsr: [],
+        categories: [],
         clients: [],
-         clientsactive: [],
+        clientsactive: [],
         provider: [],
         factures: [],
-        factureState:[],
+        factureState: [],
         typeSale: [],
         typeSale_one: [],
         details: [],
         bills: [],
         billstot: [],
         gain: [],
-        clientot:[],
+        clientot: [],
         gaintot: [],
         gaintotg: [],
         gaintotf: [],
         gaintotfg: [],
-        Totcost:[],
+        Totcost: [],
         usertot: [],
         facUnique: [],
         company: [],
@@ -41,17 +41,19 @@ export default new Vuex.Store({
         moneySingle: [],
         income: [],
         incometot: [],
-        balance:[],
-        balanceTot:[],
-        document:[],
-        creditNote:[],
+        balance: [],
+        balanceTot: [],
+        document: [],
+        creditNote: [],
         status: false,
+        efectyCategory: [],
+        urlefectyCategory: "/api/efectyCategory",
         urlusers: "/api/users",
-          urlusersall: "/api/usersall",
+        urlusersall: "/api/usersall",
         urlroles: "/api/roles",
         urlpermissions: "/api/permissions",
         urlproducts: "/api/products",
-         urlproductspro: "/api/productspro",
+        urlproductspro: "/api/productspro",
         urlproductstock: "/api/productstock",
         urlproductsr: "/api/productsr",
         urlproductsI: "/api/productsI",
@@ -86,7 +88,7 @@ export default new Vuex.Store({
         urlbalance: "api/balances",
         urlbalanceTot: "api/balancesTot",
         urldocuments: "api/documents",
-        urlcredit:"api/credit"
+        urlcredit: "api/credit",
     },
     mutations: {
         viewmutations(state, item) {
@@ -95,7 +97,7 @@ export default new Vuex.Store({
         Usermutations(state, item) {
             state.users = item;
         },
-         Userallmutations(state, item) {
+        Userallmutations(state, item) {
             state.usersall = item;
         },
         Rolemutations(state, item) {
@@ -107,7 +109,7 @@ export default new Vuex.Store({
         Productmutations(state, item) {
             state.products = item;
         },
-          Productpromutations(state, item) {
+        Productpromutations(state, item) {
             state.productspro = item;
         },
         Productstockmutations(state, item) {
@@ -115,15 +117,14 @@ export default new Vuex.Store({
         },
         Productrmutations(state, item) {
             state.productsr = item;
-            
         },
-          UPDATE_PRODUCT(state, product) {
-        const index = state.products.findIndex(p => p.id === product.id);
+        UPDATE_PRODUCT(state, product) {
+            const index = state.products.findIndex((p) => p.id === product.id);
 
-        if (index !== -1) {
-            state.products.splice(index, 1, product);
-        }
-    },
+            if (index !== -1) {
+                state.products.splice(index, 1, product);
+            }
+        },
         ProductImutations(state, item) {
             state.productsInventory = item;
         },
@@ -133,7 +134,7 @@ export default new Vuex.Store({
         Clientmutations(state, item) {
             state.clients = item;
         },
-         ClientActivemutations(state, item) {
+        ClientActivemutations(state, item) {
             state.clientsactive = item;
         },
         Providermutations(state, item) {
@@ -157,9 +158,7 @@ export default new Vuex.Store({
         FactureUniquemutations(state, item) {
             state.facUnique = item;
         },
-    
-     
-    
+
         Billmutations(state, item) {
             state.bills = item;
         },
@@ -169,12 +168,12 @@ export default new Vuex.Store({
         Gainmutations(state, item) {
             state.gain = item;
         },
-   
+
         Clientotmutations(state, item) {
             state.clientot = item;
-          console.log(item)
+            console.log(item);
         },
-        
+
         Gaintotmutations(state, item) {
             state.gaintot = item;
         },
@@ -190,7 +189,7 @@ export default new Vuex.Store({
         Totcostmutations(state, item) {
             state.Totcost = item;
         },
-       
+
         Usertotmutations(state, item) {
             state.usertot = item;
         },
@@ -219,19 +218,19 @@ export default new Vuex.Store({
         Documentmutations(state, item) {
             state.document = item;
         },
-         Creditmutations(state, item) {
+        Creditmutations(state, item) {
             state.creditNote = item;
+        },
+        EfectyCategorymutations(state, item) {
+            state.efectyCategory = item;
         },
     },
 
     actions: {
         async viewactions({ commit, state }) {
             try {
-         
                 state.viewfx = 0;
-            } catch (error) {
-               
-            }
+            } catch (error) {}
         },
         async Useractions({ commit, state }) {
             try {
@@ -270,16 +269,18 @@ export default new Vuex.Store({
             }
         },
 
-        async Productactions({ commit, state },status) {
+        async Productactions({ commit, state }, status) {
             try {
-                let response = await axios.get(`${state.urlproducts}/${status}`);
+                let response = await axios.get(
+                    `${state.urlproducts}/${status}`
+                );
                 commit("Productmutations", response.data);
                 state.status = true;
             } catch (error) {
                 console.log(error);
             }
         },
-         async Productproactions({ commit, state }) {
+        async Productproactions({ commit, state }) {
             try {
                 let response = await axios.get(`${state.urlproductspro}`);
                 commit("Productpromutations", response.data);
@@ -289,12 +290,10 @@ export default new Vuex.Store({
             }
         },
         async Productstockactions({ commit, state }) {
-          
             try {
                 let response = await axios.get(state.urlproductstock);
                 commit("Productstockmutations", response.data);
                 state.status = true;
-              
             } catch (error) {
                 console.log(error);
             }
@@ -304,7 +303,7 @@ export default new Vuex.Store({
                 let response = await axios.get(state.urlproductsr);
                 commit("Productrmutations", response.data);
                 state.status = true;
-                console.log(response)
+                console.log(response);
             } catch (error) {
                 console.log(error);
             }
@@ -314,7 +313,7 @@ export default new Vuex.Store({
                 let response = await axios.get(state.urlproductsI);
                 commit("ProductImutations", response.data);
                 state.status = true;
-                console.log(response)
+                console.log(response);
             } catch (error) {
                 console.log(error);
             }
@@ -375,7 +374,7 @@ export default new Vuex.Store({
                 console.log(error);
             }
         },
-      
+
         async TypeSaleactions({ commit, state }, date) {
             try {
                 let response = await axios.get(`${state.urltype_sale}/${date}`);
@@ -408,21 +407,17 @@ export default new Vuex.Store({
             }
         },
         async FactureUniquections({ commit, state }, id) {
-            
             try {
-                state.status_f=true;
+                state.status_f = true;
                 let response = await axios.get(
                     `${state.urlfactureUnique}/${id}`
                 );
                 commit("FactureUniquemutations", response.data);
-            
             } catch (error) {
                 console.log(error);
-            }finally{
+            } finally {
                 state.status_f = false;
             }
-           
-            
         },
 
         async Billactions({ commit, state }, date) {
@@ -434,7 +429,7 @@ export default new Vuex.Store({
                 console.log(error);
             }
         },
-     
+
         async Billtotactions({ commit, state }, date) {
             try {
                 let response = await axios.get(`${state.urlbillstot}/${date}`);
@@ -472,7 +467,7 @@ export default new Vuex.Store({
                     `${state.urlgaintotg}/${obj.prop1}/${obj.prop2}`
                 );
                 commit("Gaintotgmutations", response.data);
-             
+
                 state.status = true;
             } catch (error) {
                 console.log(error);
@@ -480,9 +475,7 @@ export default new Vuex.Store({
         },
         async clientTotactions({ commit, state }, id) {
             try {
-                let response = await axios.get(
-                    `${state.urlclientot}/${id}`
-                );
+                let response = await axios.get(`${state.urlclientot}/${id}`);
                 commit("Clientotmutations", response.data);
                 state.status = true;
             } catch (error) {
@@ -500,14 +493,14 @@ export default new Vuex.Store({
                 console.log(error);
             }
         },
-      
+
         async Gaintotfgactions({ commit, state }, obj) {
             try {
                 let response = await axios.get(
                     `${state.urlgaintotfg}/${obj.prop1}/${obj.prop2}`
                 );
                 commit("Gaintotfgmutations", response.data);
-               
+
                 state.status = true;
             } catch (error) {
                 console.log(error);
@@ -515,18 +508,15 @@ export default new Vuex.Store({
         },
         async Totcostactions({ commit, state }, obj) {
             try {
-                let response = await axios.get(
-                    `${state.urlTotcost}`
-                );
+                let response = await axios.get(`${state.urlTotcost}`);
                 commit("Totcostmutations", response.data);
-                console.log(response.data)
+                console.log(response.data);
                 state.status = true;
             } catch (error) {
                 console.log(error);
             }
         },
-      
-      
+
         async Usertotactions({ commit, state }, obj) {
             try {
                 let response = await axios.get(
@@ -543,7 +533,6 @@ export default new Vuex.Store({
                 let response = await axios.get(state.urlcompany);
                 commit("Companymutations", response.data);
                 state.status = true;
-              
             } catch (error) {
                 console.log(error);
             }
@@ -586,30 +575,33 @@ export default new Vuex.Store({
                 console.log(error);
             }
         },
-        async Balanceactions({ commit, state },id) {
+        async Balanceactions({ commit, state }, id) {
             try {
                 const { data } = await axios.get(`${state.urlbalance}/${id}`);
                 commit("Balancemutations", data);
-                console.log()
+                console.log();
                 state.status = true;
             } catch (error) {
                 console.error("Error al obtener la factura:", error);
                 state.status = false; // O manejar otro tipo de estado si es necesario
             } finally {
-            
             }
         },
-        async BalanceTotactions({ commit, state },id) {
+        async BalanceTotactions({ commit, state }, id) {
             try {
-                const { data } = await axios.get(`${state.urlbalanceTot}/${id}`);
+                const { data } = await axios.get(
+                    `${state.urlbalanceTot}/${id}`
+                );
                 commit("BalanceTotmutations", data);
-                console.log()
+                console.log();
                 state.status = true;
             } catch (error) {
-                console.error("Error al obtener el total de las  factura:", error);
+                console.error(
+                    "Error al obtener el total de las  factura:",
+                    error
+                );
                 state.status = false; // O manejar otro tipo de estado si es necesario
             } finally {
-            
             }
         },
         //
@@ -623,22 +615,19 @@ export default new Vuex.Store({
             }
         },
         async FacturepUniquections({ commit, state }, id) {
-            
             try {
-                state.status_f=true;
+                state.status_f = true;
                 let response = await axios.get(
                     `${state.urlfacturepUnique}/${id}`
                 );
                 commit("FactureUniquemutations", response.data);
-            
             } catch (error) {
                 console.log(error);
-            }finally{
+            } finally {
                 state.status_f = false;
             }
-           
         },
-         async Documentactions({ commit, state }) {
+        async Documentactions({ commit, state }) {
             try {
                 let response = await axios.get(state.urldocuments);
                 commit("Documentmutations", response.data);
@@ -647,17 +636,27 @@ export default new Vuex.Store({
                 console.log(error);
             }
         },
-         async Creditactions({ commit, state }) {
+        async Creditactions({ commit, state }) {
             try {
                 let response = await axios.get(state.urlcredit);
                 commit("Creditmutations", response.data);
                 state.status = true;
-                console.log(response)
+                console.log(response);
             } catch (error) {
                 console.log(error);
             }
         },
+        async EfectyCategoryactions({ commit, state }, obj) {
+            try {
+                let response = await axios.get(
+                    `${state.urlefectyCategory}/${obj.prop1}/${obj.prop2}/${obj.category}`
+                );
 
-
+                commit("EfectyCategorymutations", response.data);
+                state.status = true;
+            } catch (error) {
+                console.log(error);
+            }
+        },
     },
 });

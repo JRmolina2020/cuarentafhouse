@@ -1,9 +1,5 @@
 <template>
     <div>
-        <div class="alert alert-danger alert-dismissible">
-            <h5><i class="icon fas fa-ban"></i> Alert!</h5>
-            Facturas con estado pendiente
-        </div>
         <div class="input-group">
             <input
                 class="form-control form-control-sm"
@@ -20,7 +16,7 @@
 
             <button
                 v-if="this.datetwo != ''"
-                class="btn btn-outline-secondary btn-sm"
+                class="btn btn-primary btn-sm"
                 @click="getListG()"
                 type="button"
             >
@@ -33,7 +29,7 @@
                 :page-size="5"
                 :currentPage.sync="currentPage"
                 @totalPagesChanged="totalPages = $event"
-                class="table table-striped table-borderless mt-3"
+                class="table mt-3"
             >
                 <template #head>
                     <tr style="color: #fff; background: black">

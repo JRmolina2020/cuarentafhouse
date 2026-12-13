@@ -1,41 +1,84 @@
 <template>
     <div>
-        <div
-            class="card text-center"
-            v-for="(item, index) in company"
-            :key="index"
-        >
-            <div class="card-header">Nit: {{ item.nit }}</div>
-            <div class="card-footer text-muted">
-                <strong>Empresa: </strong>{{ item.name }}
+        <div class="company-card" v-for="(item, index) in company" :key="index">
+            <!-- ENCABEZADO -->
+            <div class="company-header">
+                <div class="company-title">
+                    <i class="fi fi-building"></i>
+                    <span>Información de la empresa</span>
+                </div>
+
+                <div class="company-nit">
+                    NIT: <strong>{{ item.nit }}</strong>
+                </div>
             </div>
-            <div class="card-footer text-muted">
-                <strong>Representante: </strong> {{ item.representative }}
+
+            <!-- INFORMACIÓN -->
+            <div class="company-content">
+                <!-- DATOS DE LA EMPRESA -->
+                <div class="company-section">
+                    <div class="company-section-title">
+                        <i class="fi fi-briefcase"></i>
+                        Datos generales
+                    </div>
+
+                    <div class="company-grid company-grid-2">
+                        <div class="company-info-card">
+                            <small>Empresa</small>
+                            <strong>{{ item.name }}</strong>
+                        </div>
+
+                        <div class="company-info-card">
+                            <small>Representante</small>
+                            <strong>{{ item.representative }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UBICACIÓN Y CONTACTO -->
+                <div class="company-section">
+                    <div class="company-section-title">
+                        <i class="fi fi-map-marker"></i>
+                        Contacto y ubicación
+                    </div>
+
+                    <div class="company-grid company-grid-3">
+                        <div class="company-info-card">
+                            <small>Teléfono</small>
+                            <strong>{{ item.phone }}</strong>
+                        </div>
+
+                        <div class="company-info-card">
+                            <small>Dirección</small>
+                            <strong>{{ item.direction }}</strong>
+                        </div>
+
+                        <div class="company-info-card">
+                            <small>Ciudad</small>
+                            <strong>{{ item.city }}</strong>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="card-footer text-muted">
-                <strong>Tel: </strong>{{ item.phone }}
-            </div>
-            <div class="card-footer text-muted">
-                <strong>Dirección: </strong>{{ item.direction }}
-            </div>
-            <div class="card-footer text-muted">
-                <strong>Ciudad: </strong>{{ item.city }}
-            </div>
-            <div class="mt-3">
+
+            <!-- ACCIONES -->
+            <div class="company-footer">
                 <button
                     type="button"
                     @click="$emit('show', item)"
-                    class="btn bg-warning btn-sm"
+                    class="btn btn-company-view"
                 >
                     <i class="fi fi-eye"></i>
+                    Gestionar información
                 </button>
-                <div class="mt-3"></div>
             </div>
         </div>
     </div>
 </template>
+
 <script>
 import { mapState } from "vuex";
+
 export default {
     data() {
         return {
@@ -43,12 +86,15 @@ export default {
             currentPage: 1,
         };
     },
+
     computed: {
         ...mapState(["company", "status", "urlcompany", "urlcompanies"]),
     },
+
     created() {
         this.getList();
     },
+
     methods: {
         getList() {
             this.$store.dispatch("Companyactions");

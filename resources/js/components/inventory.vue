@@ -30,7 +30,10 @@
                     <td>{{ row.name }}</td>
                     <td>
                         <div class="d-flex justify-content-center">
-                            <span :class="getStockClass(row.stock)">
+                            <span
+                                class="stock-badge"
+                                :class="getStockClass(row.stock)"
+                            >
                                 {{ row.stock }}
                             </span>
                         </div>
@@ -40,15 +43,16 @@
                             type="checkbox"
                             :value="row.id"
                             v-model="selectedProducts"
+                            class="checkbox-product"
                         />
                     </td>
                 </tr>
                 <button
                     @click="updateStock"
                     :disabled="selectedProducts.length === 0"
-                    class="btn btn-danger btn-sm"
+                    class="btn bg-dark btn-sm"
                 >
-                    <i class="fas fa-sync-alt"></i> Reiniciar stock
+                    Reiniciar stock
                 </button>
             </template>
         </VTable>

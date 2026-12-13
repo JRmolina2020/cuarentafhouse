@@ -349,48 +349,82 @@ class FactureController extends Controller
         ])->save();
         return response()->json(['message' => 'La factura ha sido modificada'], 201);
     }
-    public function getMonthlySales()
-    {
-        $sales = Facture::select(
-            DB::raw('MONTH(date_facture) as month'),
-            DB::raw('SUM(tot) as total_sales')
+ 
+
+    public function efectyCategory($date, $datetwo, $category)
+{
+    // 1. Valor vendido de la categoría por factura
+    $detalleCategoria = DB::table('facture_details as fd')
+        ->join('products as p', 'p.id', '=', 'fd.product_id')
+        ->where('p.categorie_id', $category)
+        ->select(
+            'fd.facture_id',
+            DB::raw('SUM(fd.tot) AS valor_categoria')
         )
-            ->where('status', 1)
-            ->where('canceled', 0)
-            ->groupBy(DB::raw('MONTH(date_facture)'))
-            ->orderBy(DB::raw('MONTH(date_facture)'))
-            ->get();
+        ->groupBy('fd.facture_id');
 
-        return response()->json($sales);
-    }
-    public function getWeeklySales()
-    {
-        $sales = Facture::select(
-            DB::raw('WEEK(date_facture) as week'),
-            DB::raw('SUM(tot) as total_sales')
+    // 2. Total de detalles por factura
+    $totalDetalles = DB::table('facture_details as fd')
+        ->select(
+            'fd.facture_id',
+            DB::raw('SUM(fd.tot) AS total_detalles')
         )
-            ->where('status', 1)
-            ->where('canceled', 0)
-            ->groupBy(DB::raw('WEEK(date_facture)'))
-            ->orderBy(DB::raw('WEEK(date_facture)'))
-            ->get();
+        ->groupBy('fd.facture_id');
 
-        return response()->json($sales);
+    // 3. Consulta base
+    $baseQuery = DB::table('factures as f')
+        ->joinSub($detalleCategoria, 'dc', function ($join) {
+            $join->on('dc.facture_id', '=', 'f.id');
+        })
+        ->joinSub($totalDetalles, 'td', function ($join) {
+            $join->on('td.facture_id', '=', 'f.id');
+        })
+        ->whereBetween('f.date_facture', [$date, $datetwo])
+        ->where('f.status', 1)
+        ->where('td.total_detalles', '>', 0);
+
+    // 4. Distribución proporcional del efectivo
+    $efectivo = (clone $baseQuery)
+        ->selectRaw("
+            COALESCE(
+                SUM(
+                    f.efecty *
+                    (dc.valor_categoria / NULLIF(td.total_detalles, 0))
+                ), 0
+            ) AS total
+        ")
+        ->value('total');
+
+    // 5. Distribución proporcional de otros medios de pago
+    $otros = (clone $baseQuery)
+        ->where('f.other', '>', 0)
+        ->select('f.type_sale')
+        ->selectRaw("
+            SUM(
+                f.other *
+                (dc.valor_categoria / NULLIF(td.total_detalles, 0))
+            ) AS total
+        ")
+        ->groupBy('f.type_sale')
+        ->get();
+
+    // 6. Construir respuesta
+    $result = collect();
+
+    if ($efectivo > 0) {
+        $result->push([
+            'medio_pago' => 'Efectivo',
+            'total' => round($efectivo, 2)
+        ]);
     }
 
-    public function getTopProfitableProducts()
-    {
-        $products = DB::table('products')
-            ->join('facture_details', 'products.id', '=', 'facture_details.product_id')
-            ->join('factures', 'factures.id', '=', 'facture_details.facture_id')
-            ->select('products.id', 'products.name', DB::raw('SUM(facture_details.quantity * facture_details.price) as total_profit'))
-            ->where('factures.status', 1)
-            ->where('canceled', 0)
-            ->groupBy('products.name', 'products.id')
-            ->orderByDesc('total_profit')
-            ->take(10)
-            ->get();
-
-        return response()->json($products);
+    foreach ($otros as $item) {
+        $result->push([
+            'medio_pago' => $item->type_sale,
+            'total' => round($item->total, 2)
+        ]);
     }
+
+    return response()->json($result);
+}
 }
